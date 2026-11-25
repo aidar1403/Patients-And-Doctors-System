@@ -2,46 +2,56 @@ package org.example.service;
 
 import org.example.model.Patient;
 import org.example.model.TriageGroup;
+import org.example.repository.PostgresPatientsRepository;
 
 import java.util.*;
 
 public class PatientService {
-    private final List<Patient> patientsList = new ArrayList<>();
-    private final Map<Long, Patient> patientsById = new HashMap<>();
-    private long nextId = 1;
+    // Убрали List и Map, теперь данные только в БД
 
     public Map<TriageGroup, List<Patient>> getPatientsByTriageGroup() {
         Map<TriageGroup, List<Patient>> grouped = new EnumMap<>(TriageGroup.class);
-        for (Patient p : patientsList) {
+        for (Patient p : PostgresPatientsRepository.findAll()) { // Читаем из БД
             grouped.computeIfAbsent(p.getTriageGroup(), k -> new ArrayList<>()).add(p);
         }
         return grouped;
     }
 
     public long getNextId() {
-        return nextId++;
+        // Находим максимальный ID в базе и прибавляем 1
+        List<Patient> all = PostgresPatientsRepository.findAll();
+        if (all.isEmpty()) return 1;
+
+        long maxId = 0;
+        for (Patient p : all) {
+            if (p.getId() > maxId) maxId = p.getId();
+        }
+        return maxId + 1;
     }
+
     public void add(Patient patient) {
-        patientsList.add(patient);
-        patientsById.put(patient.getId(), patient);
+        PostgresPatientsRepository.savePatient(patient); // Сохраняем в БД
     }
 
     public Patient findById(long id) {
-        return patientsById.get(id);
+        // Ищем в списке, полученном из БД
+        return PostgresPatientsRepository.findAll().stream()
+                .filter(p -> p.getId() == id)
+                .findFirst()
+                .orElse(null);
     }
 
     public List<Patient> getAllSortedByName() {
-        List<Patient> sorted = new ArrayList<>(patientsList);
-        Collections.sort(sorted);
+        List<Patient> sorted = PostgresPatientsRepository.findAll();
+        Collections.sort(sorted); // Использует compareTo из Patient
         return sorted;
     }
 
-    public List <Patient> getAll(){
-        return new ArrayList<>(patientsList);
+    public List<Patient> getAll() {
+        return PostgresPatientsRepository.findAll();
     }
 
     public void updatePatient(Patient p) {
-        patientsById.put(p.getId(), p);
+        PostgresPatientsRepository.savePatient(p);
     }
 }
-
