@@ -1,6 +1,5 @@
 package org.example.model;
 
-import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
@@ -9,14 +8,14 @@ public class Patient implements Comparable<Patient> {
     private final long id;
     private final String fullName;
     private final String policyNumber;
-    private final LocalDate BirthDate;
+    private final String BirthDate;
     private String decease;
     private final Set<String> allergies;
     private TriageGroup triageGroup = TriageGroup.MILD; // по умолчанию легкие
 
 
 
-    public Patient(long id, String fullName, String policyNumber, LocalDate BirthDate, String decease) {
+    public Patient(long id, String fullName, String policyNumber, String BirthDate, String decease) {
         this.id = id;
         this.fullName = fullName;
         this.policyNumber = policyNumber;
@@ -27,7 +26,7 @@ public class Patient implements Comparable<Patient> {
     public long getId() {return this.id;}
     public String getFullName() {return this.fullName;}
     public String getPolicyNumber() {return this.policyNumber;}
-    public LocalDate getBirthDate() {return this.BirthDate;}
+    public String getBirthDate() {return this.BirthDate;}
     public String getDecease() {return this.decease;}
     public TriageGroup getTriageGroup() { return triageGroup; }
 

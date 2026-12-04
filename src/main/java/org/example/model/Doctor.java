@@ -14,8 +14,6 @@ public class Doctor implements Comparable<Doctor>{
         this.specialization = specialization;
     }
     public long getId() {return id;}
-    public String getFullName() {return fullName;}
-    public String getSpecialization() {return specialization;}
 
     @Override
     public int compareTo(Doctor other) {

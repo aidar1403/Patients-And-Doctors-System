@@ -4,7 +4,6 @@ import org.example.model.Patient;
 import org.example.model.TriageGroup;
 
 import java.sql.*;
-import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -34,7 +33,6 @@ public class PostgresPatientsRepository {
             pstmt.setString(2, patient.getFullName());
             pstmt.setString(3, patient.getPolicyNumber());
 
-            // Правильная передача LocalDate в PostgreSQL
             pstmt.setObject(4, patient.getBirthDate());
 
             pstmt.setString(5, patient.getDecease());
@@ -61,7 +59,7 @@ public class PostgresPatientsRepository {
                         rs.getLong("id"),
                         rs.getString("full_name"),
                         rs.getString("policy_number"),
-                        rs.getObject("birth_date", LocalDate.class),
+                        rs.getString("birth_date"),
                         rs.getString("decease")
                 );
                 p.setTriageGroup(TriageGroup.valueOf(rs.getString("triage_group")));
@@ -71,5 +69,47 @@ public class PostgresPatientsRepository {
             e.printStackTrace();
         }
         return patients;
+    }
+    public static void printTriageStatistics() {
+        String sql = "SELECT triage_group, COUNT(*) as patient_count FROM patients GROUP BY triage_group ORDER BY patient_count DESC";
+
+        try (Connection conn = getConnection();
+             Statement stmt = conn.createStatement();
+             ResultSet rs = stmt.executeQuery(sql)) {
+
+            System.out.println("\n=== СТАТИСТИКА ПО ГРУППАМ ТРИАЖА ===");
+            boolean hasData = false;
+            while (rs.next()) {
+                hasData = true;
+                String group = rs.getString("triage_group");
+                int count = rs.getInt("patient_count");
+                System.out.printf("Группа %-10s : %d чел.%n", group, count);
+            }
+            if (!hasData) System.out.println("Пациентов пока нет.");
+
+        } catch (SQLException e) {
+            System.err.println("Ошибка статистики: " + e.getMessage());
+        }
+    }
+
+    // 2. Агрегатная функция: AVG
+    public static void printAverageAge() {
+        String sql = "SELECT AVG(EXTRACT(YEAR FROM AGE(CURRENT_DATE, birth_date))) as avg_age FROM patients WHERE birth_date IS NOT NULL";
+
+        try (Connection conn = getConnection();
+             Statement stmt = conn.createStatement();
+             ResultSet rs = stmt.executeQuery(sql)) {
+
+            if (rs.next()) {
+                double avgAge = rs.getDouble("avg_age");
+                if (rs.wasNull()) {
+                    System.out.println("\n=== СРЕДНИЙ ВОЗРАСТ ===\nНет данных о датах рождения.");
+                } else {
+                    System.out.printf("\n=== СРЕДНИЙ ВОЗРАСТ ПАЦИЕНТОВ: %.1f лет ===\n", avgAge);
+                }
+            }
+        } catch (SQLException e) {
+            System.err.println("Ошибка расчета возраста: " + e.getMessage());
+        }
     }
 }

@@ -3,7 +3,7 @@ package org.example.model;
 import java.util.Objects;
 
 public class Prescription implements Comparable<Prescription>{
-    private long id;
+    private final long id;
     private final long patientId;
     private final String medicineName;
     private PrescriptionStatus status;
@@ -16,9 +16,6 @@ public class Prescription implements Comparable<Prescription>{
     }
 
     public long getId() {return this.id;}
-    public long getPatientId() {return this.patientId;}
-    public String getMedicineName() {return this.medicineName;}
-    public PrescriptionStatus getStatus() {return this.status;}
 
     public void setStatus(PrescriptionStatus status) {this.status = status;}
 

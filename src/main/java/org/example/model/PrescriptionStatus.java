@@ -1,16 +1,11 @@
 package org.example.model;
 
 public enum PrescriptionStatus {
-    NEW("New"),
-    PROCESSING("Processing"),
-    ISSUED("Issued"),
-    REJECTED("Rejected"),;
+    NEW(),
+    PROCESSING(),
+    ISSUED(),
+    REJECTED(),;
 
-    private final String description;
-    PrescriptionStatus(String description) {
-        this.description = description;
-    }
-    public String getDescription() {
-        return description;
+    PrescriptionStatus() {
     }
 }

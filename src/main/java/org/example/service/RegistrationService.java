@@ -2,7 +2,7 @@ package org.example.service;
 
 import org.example.model.*;
 import org.example.util.PasswordHasher;
-import java.time.LocalDate;
+
 import java.util.Scanner;
 
 public class RegistrationService {
@@ -36,8 +36,11 @@ public class RegistrationService {
         System.out.print("Enter policy number: ");
         String policy = sc.nextLine();
 
+        System.out.print("Enter your Birth date: ");
+        String birthDate = sc.nextLine();
+
         long patientId = patientService.getNextId();
-        Patient patient = new Patient(patientId,fullName,policy,LocalDate.now(),"Unknown");
+        Patient patient = new Patient(patientId,fullName,policy,birthDate,"Unknown");
         patientService.add(patient);
 
         PatientAccount account = new PatientAccount(login,PasswordHasher.hash(pass),patientId);
@@ -66,7 +69,7 @@ public class RegistrationService {
         Doctor doctor = new Doctor(doctorId,fullName,spec);
         doctorService.add(doctor);
 
-        DoctorAccount account = new DoctorAccount(login,PasswordHasher.hash(pass),doctorId);
+        DoctorAccount account = new DoctorAccount(login,PasswordHasher.hash(pass));
         authService.register(account);
         System.out.println("Doctor account registered successfully! Your ID: " + doctorId);
     }

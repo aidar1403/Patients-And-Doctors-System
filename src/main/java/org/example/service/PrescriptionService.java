@@ -73,7 +73,6 @@ public class PrescriptionService {
             return;
         }
 
-        // 2. Проверяем, есть ли оно на складе
         if (med.getInStock() <= 0) {
             System.out.println("Ошибка: Лекарство '" + med.getName() + "' закончилось на складе!");
             return;
@@ -86,6 +85,6 @@ public class PrescriptionService {
         System.out.println("Остаток на складе: " + med.getInStock());
         System.out.println("Заявка #" + currentProcessing.getId() + " закрыта (ISSUED).");
 
-        currentProcessing = null; // Очищаем руки
+        currentProcessing = null;
     }
 }

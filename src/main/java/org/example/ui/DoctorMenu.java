@@ -31,6 +31,8 @@ public class DoctorMenu {
             System.out.println("5. Change the Triage Group of patients");
             System.out.println("6. View All patients by Triage group");
             System.out.println("7. Complete a present request (give a medicine)");
+            System.out.println("8. Patient Triage Statistics (COUNT)");
+            System.out.println("9. Average Patient Age (AVG)");
             System.out.println("0. leave to main menu");
             System.out.print("Choice: ");
             String choice = sc.nextLine();
@@ -95,6 +97,12 @@ public class DoctorMenu {
                     System.out.print("Введите SKU (артикул) лекарства для выдачи: ");
                     String sku = sc.nextLine().trim();
                     prescriptionService.completeCurrentRequest(sku);
+                }
+                case "8" -> {
+                    org.example.repository.PostgresPatientsRepository.printTriageStatistics();
+                }
+                case "9" -> {
+                    org.example.repository.PostgresPatientsRepository.printAverageAge();
                 }
 
                 case "0" -> { return; }

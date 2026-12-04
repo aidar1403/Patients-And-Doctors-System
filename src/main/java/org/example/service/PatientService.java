@@ -7,18 +7,15 @@ import org.example.repository.PostgresPatientsRepository;
 import java.util.*;
 
 public class PatientService {
-    // Убрали List и Map, теперь данные только в БД
-
     public Map<TriageGroup, List<Patient>> getPatientsByTriageGroup() {
         Map<TriageGroup, List<Patient>> grouped = new EnumMap<>(TriageGroup.class);
-        for (Patient p : PostgresPatientsRepository.findAll()) { // Читаем из БД
+        for (Patient p : PostgresPatientsRepository.findAll()) {
             grouped.computeIfAbsent(p.getTriageGroup(), k -> new ArrayList<>()).add(p);
         }
         return grouped;
     }
 
     public long getNextId() {
-        // Находим максимальный ID в базе и прибавляем 1
         List<Patient> all = PostgresPatientsRepository.findAll();
         if (all.isEmpty()) return 1;
 
@@ -34,7 +31,6 @@ public class PatientService {
     }
 
     public Patient findById(long id) {
-        // Ищем в списке, полученном из БД
         return PostgresPatientsRepository.findAll().stream()
                 .filter(p -> p.getId() == id)
                 .findFirst()
@@ -43,14 +39,9 @@ public class PatientService {
 
     public List<Patient> getAllSortedByName() {
         List<Patient> sorted = PostgresPatientsRepository.findAll();
-        Collections.sort(sorted); // Использует compareTo из Patient
+        Collections.sort(sorted);
         return sorted;
     }
-
-    public List<Patient> getAll() {
-        return PostgresPatientsRepository.findAll();
-    }
-
     public void updatePatient(Patient p) {
         PostgresPatientsRepository.savePatient(p);
     }

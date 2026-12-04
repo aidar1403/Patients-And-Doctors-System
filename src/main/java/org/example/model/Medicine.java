@@ -21,10 +21,6 @@ public class Medicine implements Comparable<Medicine> {
         this.inStock = inStock;
     }
 
-    public long getId() {
-        return id;
-    }
-
     public String getName() {
         return name;
     }
@@ -37,16 +33,8 @@ public class Medicine implements Comparable<Medicine> {
         return category;
     }
 
-    public BigDecimal getPrice() {
-        return price;
-    }
-
     public int getInStock() {
         return inStock;
-    }
-
-    public void setPrice(BigDecimal price) {
-        this.price = price;
     }
 
     public void setInStock(int inStock) {
